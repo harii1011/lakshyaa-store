@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="card p-5 shadow-sm border-0 mx-auto" style="max-width: 650px;">
+    <div class="text-center mb-4">
+        <span class="badge bg-success fs-6 mb-2">Order Confirmed</span>
+        <h3 class="fw-bold">Thank You, {{ order.customer_name }}!</h3>
+        <p class="text-muted">Invoice #{{ order.id }} • {{ order.created_at|date:"d M Y, h:i A" }}</p>
+    </div>
+
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.get_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-end mb-4">
+        <p class="mb-1">Subtotal: <strong>₹{{ order.subtotal }}</strong></p>
+        <p class="mb-1 text-muted">GST (5%): <strong>₹{{ order.gst_amount }}</strong></p>
+        <h4 class="fw-bold text-danger">Grand Total: ₹{{ order.grand_total }}</h4>
+    </div>
+
+    <a href="{% url 'store:product_list' %}" class="btn btn-crimson w-100">Back to Storefront</a>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Checkout & GST Invoice</h2>
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card p-4 shadow-sm border-0">
+            <h5 class="fw-bold mb-3">Customer Details</h5>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Customer Name</label>
+                    <input type="text" name="customer_name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="phone" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Delivery / Billing Address</label>
+                    <textarea name="address" rows="3" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-crimson w-100 py-2 fw-bold">Confirm Order & Generate Bill</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card p-4 shadow-sm border-0 bg-white">
+            <h5 class="fw-bold mb-3">Order Summary</h5>
+            {% for item in cart_items %}
+                <div class="d-flex justify-content-between small mb-2">
+                    <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                    <span>₹{{ item.line_total }}</span>
+                </div>
+            {% endfor %}
+            <hr>
+            <div class="d-flex justify-content-between mb-1">
+                <span>Subtotal:</span>
+                <span>₹{{ subtotal }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 text-muted">
+                <span>GST (5%):</span>
+                <span>₹{{ gst_amount }}</span>
+            </div>
+            <div class="d-flex justify-content-between fs-5 fw-bold text-danger">
+                <span>Payable Total:</span>
+                <span>₹{{ grand_total }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
